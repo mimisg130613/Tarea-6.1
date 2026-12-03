@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas - Python Flask</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+        .contenedor {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            color: #1f2937;
+            text-align: center;
+        }
+        form {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+        .completada {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+        .acciones a {
+            text-decoration: none;
+            margin-left: 10px;
+            font-size: 0.9rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        .btn-check {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .btn-del {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Mis Tareas</h1>
+        <form action="/agregar" method="POST">
+            <input type="text" name="tarea" placeholder="Escribe una nueva tarea..." required>
+            <button type="submit">Agregar</button>
+        </form>
+
+        <ul>
+            {% for tarea in tareas %}
+            <li>
+                <span class="{% if tarea.completada %}completada{% endif %}">
+                    {{ tarea.texto }}
+                </span>
+                <div class="acciones">
+                    <a href="/completar/{{ tarea.id }}" class="btn-check">
+                        {% if tarea.completada %}Deshacer{% else %}Listo{% endif %}
+                    </a>
+                    <a href="/eliminar/{{ tarea.id }}" class="btn-del">Eliminar</a>
+                </div>
+            </li>
+            {% else %}
+            <li style="justify-content: center; color: #6b7280;">No hay tareas pendientes.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# This workflow will install Python dependencies, run tests and lint with a single version of Python
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
+
+name: Pruebas automatizadas con pytest
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    #levantar la maquina virtual
+    runs-on: ubuntu-latest
+
+    steps:
+        #1. Descargar el codigo del repositorio
+    - name: Descargar el codigo del repositorio
+      uses: actions/checkout@v4
+        #2. Configurar Python, esto instala y configura 
+    - name: Set up Python 3.14
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.14"
+        #3. Instalar dependencias
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+        #4. Ejecutar pruebas con pytest
+    - name: Test with pytest
+      run: pytest -v 
+
+        #5. Construir imagen de Docker
+    - name: Construir  imagen de docker
+      run: docker build -t ghcr.io/mimisg130613/mimi_class:1.0.0 .
+
+        #6. Login a GitHub se debe crear la variable o secret MIMI_PATH
+    - name: Login en GitHub Registry
+      run: echo "${{ secrets.MIMI_PATH }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+        #7. Subir imagen a GitHub Registry
+    - name: publicar la imagen en GitHub Registry
+      run: docker push ghcr.io/mimisg130613/mimi_class:1.0.0
