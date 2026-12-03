@@ -32,16 +32,6 @@ jobs:
       run: pip install -r requirements.txt
         #4. Ejecutar pruebas con pytest
     - name: Test with pytest
-      run: pytest -v 
+      run: py -m pytest -v 
 
-        #5. Construir imagen de Docker
-    - name: Construir  imagen de docker
-      run: docker build -t ghcr.io/mimisg130613/mimi_class:1.0.0 .
 
-        #6. Login a GitHub se debe crear la variable o secret MIMI_PATH
-    - name: Login en GitHub Registry
-      run: echo "${{ secrets.MIMI_PATH }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-
-        #7. Subir imagen a GitHub Registry
-    - name: publicar la imagen en GitHub Registry
-      run: docker push ghcr.io/mimisg130613/mimi_class:1.0.0
